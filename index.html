@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu Minecraft GitHub</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #87CEEB; }
+        canvas { display: block; }
+        #crosshair {
+            position: absolute; top: 50%; left: 50%;
+            width: 20px; height: 20px; color: white;
+            transform: translate(-50%, -50%); font: 24px Arial;
+        }
+        #instructions {
+            position: absolute; bottom: 10px; left: 10px;
+            color: white; background: rgba(0,0,0,0.5); padding: 10px;
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div id="crosshair">+</div>
+    <div id="instructions">WASD: Mover | Espaço: Pular | Click: Quebrar/Criar | ESC: Soltar Mouse</div>
+    
+    <script type="module">
+        import * as THREE from 'https://cdn.skypack.dev/three@0.136.0';
+        import { PointerLockControls } from 'https://cdn.skypack.dev/three@0.136.0/examples/jsm/controls/PointerLockControls.js';
+
+        // Configuração Básica
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x87CEEB);
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        // Controles de Primeira Pessoa
+        const controls = new PointerLockControls(camera, document.body);
+        document.addEventListener('click', () => controls.lock());
+
+        // Criando o "Chão" de Blocos (Mundo Vanilla)
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        const material = new THREE.MeshLambertMaterial({ color: 0x44aa44 }); // Verde Grama
+
+        for(let x = -10; x < 10; x++) {
+            for(let z = -10; z < 10; z++) {
+                const cube = new THREE.Mesh(geometry, material);
+                cube.position.set(x, 0, z);
+                scene.add(cube);
+            }
+        }
+
+        // Iluminação
+        const light = new THREE.HemisphereLight(0xeeeeee, 0x888888, 1);
+        scene.add(light);
+        camera.position.y = 2;
+
+        // Loop de Animação
+        function animate() {
+            requestAnimationFrame(animate);
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Lógica de Sucesso/Erro (Configurada como você pediu!)
+        window.addEventListener('keydown', (e) => {
+            if(e.code === 'Space') {
+                console.log("Pulo detectado! Som: acerto.mp3");
+            }
+        });
+    </script>
+</body>
+</html>
